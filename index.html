@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Bio</title>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #474747 0%, #bebebe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgb(175, 175, 175);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Foto Profil */
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ffffff;
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Nama dan Bio */
+        h1 {
+            color: #050f49;
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .title {
+            color: #091c6e;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .bio {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 16px;
+            padding: 0 20px;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #555;
+            transition: all 0.3s ease;
+            gap: 8px;
+            min-width: 70px;
+        }
+
+        .social-link i {
+            font-size: 32px;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Warna khusus untuk setiap platform */
+        .social-link.instagram:hover {
+            color: #E4405F;
+        }
+
+        .social-link.instagram:hover i {
+            transform: scale(1.2);
+            color: #E4405F;
+        }
+
+        .social-link.github:hover {
+            color: #333;
+        }
+
+        .social-link.github:hover i {
+            transform: scale(1.2);
+            color: #333;
+        }
+
+        .social-link.linkedin:hover {
+            color: #0077B5;
+        }
+
+        .social-link.linkedin:hover i {
+            transform: scale(1.2);
+            color: #0077B5;
+        }
+
+        .social-link.twitter:hover {
+            color: #1DA1F2;
+        }
+
+        .social-link.twitter:hover i {
+            transform: scale(1.2);
+            color: #1DA1F2;
+        }
+
+        /* Link Buttons */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #f8f9fa;
+            color: #333;
+            text-decoration: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .link-button i {
+            font-size: 20px;
+            width: 24px;
+        }
+
+        .link-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            color: #666;
+            font-size: 14px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            border-top: 2px solid #f0f0f0;
+            padding-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item i {
+            color: #667eea;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .title {
+                font-size: 16px;
+            }
+
+            .bio {
+                font-size: 14px;
+                padding: 0 10px;
+            }
+
+            .social-link i {
+                font-size: 28px;
+            }
+
+            .social-link span {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Foto Profil -->
+            <img src="img/image.png" alt="Profile Photo" class="profile-img">
+            
+            <!-- Nama dan Bio Singkat -->
+            <h1>Raihaan Surya</h1>
+            <div class="title">Software Developer</div>
+            
+            <p class="bio">
+                🚀 Passionate about coding and creating awesome things. 
+                Sharing knowledge and building cool projects.
+            </p>
+
+            <!-- Social Media Icons -->
+            <div class="social-links">
+                <a href="https://instagram.com/rhnsrys" target="_blank" class="social-link instagram" >
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                
+                <a href="https://github.com/raihaan17" target="_blank" class="social-link github">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/raihaansuryasanjaya/" target="_blank" class="social-link linkedin">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                
+                
+            </div>
+
+            <!-- Link Buttons -->
+            <div class="links">
+                <a href="https://github.com/raihaan17/Website-kalkulator" target="_blank" class="link-button">
+                    <i class="fab fa-github"></i>
+                    Latest Project: Awesome Website
+                </a>
+                
+                <a href="https://www.instagram.com/raihaansurya/" target="_blank" class="link-button">
+                    <i class="fas fa-blog"></i>
+                    Personal & second acc
+                </a>
+                
+                <a href="https://www.youtube.com/@s-project-14" target="_blank" class="link-button">
+                    <i class="fab fa-youtube"></i>
+                    YouTube Channel
+                </a>
+                
+                </a>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>raihaanzraihaan@gmail.com</span>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Pemlang, Central java, Indonesia</span>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+        
+        </div>
+    </div>
+
+    <!-- Script untuk mengganti placeholder dengan data asli -->
+   <script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const profileData = {
+        name: "Raihaan Surya",
+        title: "Web Developer",
+        bio: "🚀 Passionate about coding and creating awesome things. Sharing knowledge and building cool projects.",
+        email: "raihaanzraihaan@gmail.com",
+        location: "Pemalang, Central Java, Indonesia",
+        website: "https://raihaansurya.com",
+
+        instagram: "https://www.instagram.com/rhnsrys/",
+        github: "https://github.com/raihaan17",
+        linkedin: "https://www.linkedin.com/in/raihaansuryasanjaya/",
+        twitter: "https://twitter.com/username",
+
+        photo: "https://via.placeholder.com/300x300/667eea/ffffff?text=FOTO"
+    };
+
+    // Update data
+    document.querySelector('h1').textContent = profileData.name;
+    document.querySelector('.title').textContent = profileData.title;
+    document.querySelector('.bio').textContent = profileData.bio;
+    document.querySelector('.profile-img').src = profileData.photo;
+
+    // Update contact info
+    const contactItems = document.querySelectorAll('.contact-item span');
+    contactItems[0].textContent = profileData.email;
+    contactItems[1].textContent = profileData.location;
+    contactItems[2].textContent = profileData.website;
+
+    // Update social links
+    document.querySelector('.social-link.instagram').href = profileData.instagram;
+    document.querySelector('.social-link.github').href = profileData.github;
+    document.querySelector('.social-link.linkedin').href = profileData.linkedin;
+});
+</script>
+
+</body>
+</html>
